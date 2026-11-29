@@ -333,6 +333,32 @@ select:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 .chatpane,.side{animation:fadeIn .25s ease-out}
 .noanim *,.noanim *::before,.noanim *::after{animation:none!important;transition:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- поиск, закреп, пересылка, фото, файлы, компактный вид ---- */
+.msgs .msg,.msgs .sticker-msg .who{font-size:var(--msg-fs,inherit)}
+.pinbar,.msgsearch{display:flex;align-items:center;gap:8px;padding:6px 12px;background:var(--surface);border-bottom:1px solid var(--line)}
+.pinbar[hidden],.msgsearch[hidden]{display:none!important}
+.pinbar .ic{color:var(--accent)}
+.pin-txt{flex:1;min-width:0;display:grid;text-align:left;border:0;background:none;cursor:pointer;padding:0;font-size:13px}
+.pin-txt b{font-size:12px;color:var(--accent)}
+.pin-txt .ell{color:var(--ink-2)}
+.msgsearch input{flex:1;min-width:0}
+mark{background:#FFE58A;color:#1A1D24;border-radius:3px;padding:0 1px}
+.fwdl{font-size:12px;color:var(--accent);font-weight:600;margin-bottom:2px;white-space:normal}
+.msg.mine .fwdl{color:var(--bubble-out-ink);opacity:.9}
+.flash{animation:flashB 1.5s ease-out}
+@keyframes flashB{0%,30%{box-shadow:0 0 0 3px var(--accent)}100%{box-shadow:0 0 0 3px transparent}}
+.imgb{display:block;border:0;padding:0;background:var(--surface-2);border-radius:14px;overflow:hidden;cursor:pointer;max-width:260px}
+.imgb .pic{display:block;max-width:260px;max-height:300px;width:auto;height:auto;min-width:80px;min-height:60px}
+.imgb.loading{opacity:.6}
+.img-msg{max-width:min(280px,80%)}
+.bigpic{max-width:100%;max-height:70vh;display:block;margin:0 auto;border-radius:8px}
+.filemsg{display:flex;align-items:center;gap:10px;min-width:200px;white-space:normal}
+.filemsg b{display:block;max-width:180px}
+.bio{margin:8px 0;padding:8px 12px;background:var(--surface-2);border-radius:10px}
+.compact .msg{padding:4px 10px}
+.compact .msg.first,.compact .sticker-msg.first,.compact .vid-msg.first{margin-top:4px}
+.compact .msgs{gap:1px}
 </style>
 </head>
 <body>
