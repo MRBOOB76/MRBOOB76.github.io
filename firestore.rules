@@ -20,18 +20,22 @@ service cloud.firestore {
     // Код хранится только здесь, на сайте его не видно.
     function GATE() { return '20014'; }
 
+    // РЕГИСТРАЦИЯ БЕЗ КОДА. true: код и приглашения не нужны, зарегистрироваться может любой, у кого есть ссылка на сайт.
+    // false: вход по коду (см. GATE выше) и по личным приглашениям. Поменяйте слово и нажмите «Опубликовать».
+    function OPEN() { return true; }
+
     // Проверка кода на первом экране: запрос get/gate/КОД проходит только с верным кодом.
     match /gate/{code} {
-      allow get: if code == GATE();
+      allow get: if code == GATE() || (OPEN() && code == 'open');
     }
 
     // Личные приглашения (одноразовые коды). Любой участник может создать приглашение для друга.
     // Чтобы приглашать мог только владелец, замените `exists(...users/$(request.auth.uid))` на `request.auth.uid == 'ВАШ_UID'`.
     function inviteOk(code) {
-      return code is string
+      return OPEN() || (code is string
         && (code == GATE()
             || (exists(/databases/$(database)/documents/inv/$(code))
-                && get(/databases/$(database)/documents/inv/$(code)).data.used == false));
+                && get(/databases/$(database)/documents/inv/$(code)).data.used == false)));
     }
     match /inv/{code} {
       allow get: if true;
@@ -211,3 +215,4 @@ service cloud.firestore {
     }
   }
 }
+
